@@ -28,7 +28,8 @@
             --sea: #cbd5e144;
         }
 
-        body, html {
+        body,
+        html {
             height: 100%;
             margin: 0;
             padding: 0;
@@ -72,13 +73,14 @@
             border: 1px solid #334155;
             display: none;
             color: white;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
         }
 
         /* Sidebar Transition Logic */
         #sidebar {
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s ease;
         }
+
         #sidebar.collapsed {
             width: 0;
             transform: translateX(-100%);
@@ -87,8 +89,13 @@
             border: none;
         }
 
-        ::-webkit-scrollbar { width: 3px; }
-        ::-webkit-scrollbar-thumb { background: #334155; }
+        ::-webkit-scrollbar {
+            width: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
     </style>
 </head>
 
@@ -98,13 +105,20 @@
         <header class="p-4 border-b border-slate-800/50 flex justify-between items-center glass-panel z-50 shrink-0">
             <div class="flex items-center gap-4">
                 <button id="menu-btn" class="p-2 glass-panel rounded-lg hover:bg-slate-800 transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="4" x2="20" y1="12" y2="12"></line>
+                        <line x1="4" x2="20" y1="6" y2="6"></line>
+                        <line x1="4" x2="20" y1="18" y2="18"></line>
+                    </svg>
                 </button>
                 <div>
-                    <h1 class="text-xl font-black tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">
+                    <h1
+                        class="text-xl font-black tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">
                         SAU GEOSPATIAL COMMAND
                     </h1>
-                    <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">47 States | 19 UTs | Sector Lock Active</p>
+                    <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">47 States | 19 UTs |
+                        Sector Lock Active</p>
                 </div>
             </div>
             <button id="theme-btn" class="p-2 glass-panel rounded-lg hover:bg-slate-800 transition-colors">🌓</button>
@@ -112,11 +126,14 @@
 
         <div class="flex flex-1 overflow-hidden relative w-full h-full">
             <!-- Sidebar -->
-            <aside id="sidebar" class="w-72 p-5 border-r border-slate-800/50 overflow-y-auto space-y-6 glass-panel z-40 shrink-0">
+            <aside id="sidebar"
+                class="w-72 p-5 border-r border-slate-800/50 overflow-y-auto space-y-6 glass-panel z-40 shrink-0">
                 <div id="info-box">
-                    <h2 class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-4">Node Intelligence</h2>
+                    <h2 class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-4">Node Intelligence
+                    </h2>
                     <div class="p-4 bg-slate-900/50 rounded-lg border border-white/5">
-                        <p class="text-xs text-slate-400 italic">Select a regional node on the map or registry to view data.</p>
+                        <p class="text-xs text-slate-400 italic">Select a regional node on the map or registry to view
+                            data.</p>
                     </div>
                 </div>
 
@@ -131,8 +148,9 @@
                     <canvas id="mapCanvas"></canvas>
                     <div id="tooltip" class="tooltip font-mono"></div>
                 </div>
-                
-                <div class="absolute bottom-6 left-6 p-2 px-4 glass-panel rounded-full text-[10px] font-mono text-slate-500">
+
+                <div
+                    class="absolute bottom-6 left-6 p-2 px-4 glass-panel rounded-full text-[10px] font-mono text-slate-500">
                     ZOOM: <span id="zoom-val" class="text-white">100</span>%
                 </div>
             </main>
@@ -164,9 +182,9 @@
                 "geometry": {
                     "type": "MultiPolygon",
                     "coordinates": [[
-                        [[61,25], [62,28], [66,30], [70,34], [74,37], [78,35], [82,31], [88,28], [92,29], [97,28], [95,24], [92,21], [89,21], [84,18], [80,12], [77,8], [75,12], [73,18], [68,23], [64,24], [61,25]]
+                        [[61, 25], [62, 28], [66, 30], [70, 34], [74, 37], [78, 35], [82, 31], [88, 28], [92, 29], [97, 28], [95, 24], [92, 21], [89, 21], [84, 18], [80, 12], [77, 8], [75, 12], [73, 18], [68, 23], [64, 24], [61, 25]]
                     ], [
-                        [[79.5,9.5], [81.5,9.5], [82,7], [80.5,6], [79.5,7], [79.5,9.5]]
+                        [[79.5, 9.5], [81.5, 9.5], [82, 7], [80.5, 6], [79.5, 7], [79.5, 9.5]]
                     ]]
                 }
             }]
@@ -180,53 +198,70 @@
         };
 
         const states = [
-            { name: "Sindh Delta", coords: [68.0, 25.5], core: "karachi" },
+            // --- KARACHI CORE (7) ---
+            { name: "Sindh", coords: [68.5, 25.5], core: "karachi" },
             { name: "Makran Coast", coords: [63.5, 25.2], core: "karachi" },
-            { name: "Balochistan High", coords: [66.0, 29.0], core: "karachi" },
-            { name: "Khyber Pass", coords: [71.0, 34.0], core: "karachi" },
-            { name: "Thar Frontier", coords: [71.5, 26.5], core: "karachi" },
-            { name: "Suleiman Ridge", coords: [69.5, 31.0], core: "karachi" },
-            { name: "Punjab Plains", coords: [74.5, 31.0], core: "delhi" },
+            { name: "Balochistan", coords: [66.5, 28.5], core: "karachi" },
+            { name: "Khyber Pakhtunkhwa", coords: [71.5, 34.0], core: "karachi" },
+            { name: "Punjab West", coords: [72.5, 31.0], core: "karachi" },
+            { name: "Suleiman Belt", coords: [69.5, 31.0], core: "karachi" },
+            { name: "Thar Desert", coords: [71.5, 26.5], core: "karachi" },
+
+            // --- DELHI CORE (12) ---
+            { name: "Punjab East", coords: [75.0, 31.0], core: "delhi" },
+            { name: "Haryana", coords: [76.5, 29.2], core: "delhi" },
+            { name: "Delhi NCR", coords: [77.2, 28.6], core: "delhi" },
+            { name: "Western UP", coords: [77.5, 28.0], core: "delhi" },
+            { name: "Central UP", coords: [80.5, 26.5], core: "delhi" },
+            { name: "Eastern UP", coords: [83.0, 26.5], core: "delhi" },
+            { name: "Uttarakhand", coords: [79.0, 30.3], core: "delhi" },
+            { name: "Himachal Pradesh", coords: [77.2, 31.8], core: "delhi" },
+            { name: "Jammu", coords: [75.5, 32.5], core: "delhi" },
             { name: "Kashmir Valley", coords: [74.8, 34.1], core: "delhi" },
-            { name: "Ladakh Plateau", coords: [77.5, 34.5], core: "delhi" },
-            { name: "Himachal Peak", coords: [77.2, 31.8], core: "delhi" },
-            { name: "Garhwal", coords: [79.0, 30.3], core: "delhi" },
-            { name: "Braj Sector", coords: [77.8, 27.5], core: "delhi" },
-            { name: "Hariyana Core", coords: [76.5, 29.5], core: "delhi" },
-            { name: "Rajasthan High", coords: [73.5, 26.0], core: "delhi" },
-            { name: "Marwar", coords: [73.0, 25.0], core: "delhi" },
-            { name: "Vidarbha", coords: [79.5, 20.5], core: "nagpur" },
-            { name: "Bundelkhand", coords: [79.5, 24.5], core: "nagpur" },
-            { name: "Deccan North", coords: [76.0, 19.5], core: "nagpur" },
-            { name: "Konkan Coast", coords: [73.2, 17.5], core: "nagpur" },
-            { name: "Goa Enclave", coords: [74.0, 15.4], core: "nagpur" },
-            { name: "Malabar South", coords: [76.5, 10.0], core: "nagpur" },
-            { name: "Nilgiri Hills", coords: [76.8, 11.4], core: "nagpur" },
-            { name: "Coromandel", coords: [80.0, 13.0], core: "nagpur" },
-            { name: "Carnatic", coords: [77.5, 14.5], core: "nagpur" },
-            { name: "Andhra Coast", coords: [81.5, 16.5], core: "nagpur" },
-            { name: "Jaffna Sector", coords: [80.0, 9.5], core: "nagpur" },
-            { name: "Lanka South", coords: [80.5, 7.0], core: "nagpur" },
-            { name: "Kandy High", coords: [80.7, 7.3], core: "nagpur" },
+            { name: "Ladakh", coords: [77.5, 34.5], core: "delhi" },
+            { name: "Rajasthan", coords: [73.5, 26.5], core: "delhi" },
+
+            // --- NAGPUR CORE (16) ---
+            { name: "Gujarat", coords: [72.5, 22.5], core: "nagpur" },
+            { name: "Malwa", coords: [75.5, 23.5], core: "nagpur" },
+            { name: "Madhya Pradesh", coords: [80.5, 23.0], core: "nagpur" },
             { name: "Chhattisgarh", coords: [82.0, 21.0], core: "nagpur" },
-            { name: "Gujarat South", coords: [72.8, 21.2], core: "nagpur" },
-            { name: "Malwa Plateau", coords: [76.0, 23.5], core: "nagpur" },
-            { name: "Bengal Delta", coords: [89.5, 23.0], core: "dhaka" },
-            { name: "Surma Valley", coords: [91.8, 24.5], core: "dhaka" },
-            { name: "Arakan Frontier", coords: [92.5, 21.5], core: "dhaka" },
-            { name: "Assam Plains", coords: [92.5, 26.3], core: "dhaka" },
-            { name: "Naga Hills", coords: [94.5, 26.0], core: "dhaka" },
-            { name: "Mizo Ridge", coords: [92.8, 23.2], core: "dhaka" },
-            { name: "Arunachal High", coords: [94.5, 28.2], core: "dhaka" },
-            { name: "Sikkim Pass", coords: [88.5, 27.5], core: "dhaka" },
-            { name: "Bhutan Core", coords: [90.5, 27.5], core: "dhaka" },
-            { name: "Nepal East", coords: [87.0, 27.5], core: "dhaka" },
+            { name: "Vidarbha", coords: [79.5, 20.5], core: "nagpur" },
+            { name: "Maharashtra", coords: [73.5, 18.5], core: "nagpur" },
+            { name: "Konkan Coast", coords: [73.2, 17.5], core: "nagpur" },
+            { name: "Karnataka North", coords: [75.5, 16.5], core: "nagpur" },
+            { name: "Karnataka South", coords: [76.5, 12.5], core: "nagpur" },
+            { name: "Telangana", coords: [79.0, 17.5], core: "nagpur" },
+            { name: "Andhra Pradesh", coords: [81.5, 16.5], core: "nagpur" },
+            { name: "Tamilnadu North", coords: [80.0, 13.0], core: "nagpur" },
+            { name: "Tamilnadu South", coords: [77.5, 9.5], core: "nagpur" },
+            { name: "Kerala", coords: [76.5, 10.5], core: "nagpur" },
+            { name: "Nilgiris", coords: [76.8, 11.4], core: "nagpur" },
+            { name: "Odisha", coords: [84.5, 20.0], core: "nagpur" },
+
+            // --- DHAKA CORE (9 siblings) ---
+            { name: "Assam", coords: [92.9, 26.2], core: "dhaka" },
+            { name: "Arunachal Pradesh", coords: [94.7, 28.2], core: "dhaka" },
+            { name: "Nagaland", coords: [94.1, 26.1], core: "dhaka" },
+            { name: "Manipur", coords: [93.9, 24.8], core: "dhaka" },
+            { name: "Mizoram", coords: [92.7, 23.2], core: "dhaka" },
+            { name: "Tripura", coords: [91.6, 23.8], core: "dhaka" },
+            { name: "Meghalaya", coords: [91.3, 25.5], core: "dhaka" },
+            { name: "Sikkim", coords: [88.5, 27.5], core: "dhaka" },
+            { name: "Bhutan", coords: [90.4, 27.5], core: "dhaka" },
+
+            // --- DHAKA CORE (East + Nepal + Bihar belt) (6) ---
+            { name: "West Bengal", coords: [88.5, 23.5], core: "dhaka" },
+            { name: "Bangladesh", coords: [90.0, 23.7], core: "dhaka" },
+            { name: "Bihar", coords: [85.0, 25.5], core: "dhaka" },
+            { name: "Jharkhand", coords: [85.5, 23.5], core: "dhaka" },
             { name: "Nepal Central", coords: [84.5, 28.0], core: "dhaka" },
             { name: "Nepal West", coords: [81.5, 29.0], core: "dhaka" },
-            { name: "Magadh Sector", coords: [85.0, 25.0], core: "dhaka" },
-            { name: "Mithila", coords: [86.0, 26.5], core: "dhaka" },
-            { name: "Jharkhand", coords: [85.5, 23.5], core: "dhaka" },
-            { name: "Odisha Marches", coords: [84.5, 20.0], core: "nagpur" }
+
+            // --- SRI LANKA (3) ---
+            { name: "Yazhpanam (Jaffna)", coords: [80.0, 9.0], core: "nagpur" },
+            { name: "Kandy Highlands", coords: [80.7, 7.3], core: "nagpur" },
+            { name: "Lanka Central", coords: [80.5, 7.0], core: "nagpur" },
         ];
 
         const uts = [
@@ -251,7 +286,7 @@
             { name: "Colombo Port", coords: [79.8, 6.9], core: "nagpur" }
         ];
 
-        const allNodes = [...states.map(s => ({...s, type: 'state'})), ...uts.map(u => ({...u, type: 'ut'}))];
+        const allNodes = [...states.map(s => ({ ...s, type: 'state' })), ...uts.map(u => ({ ...u, type: 'ut' }))];
 
         let projection, path, transform = d3.zoomIdentity;
         let hovered = null;
@@ -267,12 +302,12 @@
             const rect = container.getBoundingClientRect();
             canvas.width = rect.width;
             canvas.height = rect.height;
-            
+
             projection = d3.geoMercator()
                 .center([80, 22])
                 .scale(Math.min(canvas.width, canvas.height) * 1.8)
                 .translate([canvas.width / 2, canvas.height / 2]);
-            
+
             path = d3.geoPath().projection(projection).context(ctx);
             d3.select(container).call(zoom);
             draw();
@@ -318,9 +353,9 @@
                 const [x, y] = projection(node.coords);
                 const isH = hovered === node;
                 ctx.beginPath();
-                ctx.arc(x, y, (isH ? 5 : 2.5) / Math.sqrt(transform.k), 0, Math.PI*2);
+                ctx.arc(x, y, (isH ? 5 : 2.5) / Math.sqrt(transform.k), 0, Math.PI * 2);
                 ctx.fillStyle = node.type === 'ut' ? "#06b6d4" : "#64748b";
-                if(isH) ctx.fillStyle = "#fff";
+                if (isH) ctx.fillStyle = "#fff";
                 ctx.fill();
             });
 
@@ -329,12 +364,12 @@
                 const [x, y] = projection(c.coords);
                 const s = 1 + Math.sin(pulse) * 0.1;
                 ctx.beginPath();
-                ctx.arc(x, y, (12 * s) / transform.k, 0, Math.PI*2);
+                ctx.arc(x, y, (12 * s) / transform.k, 0, Math.PI * 2);
                 ctx.strokeStyle = c.color;
                 ctx.lineWidth = 2 / transform.k;
                 ctx.stroke();
                 ctx.beginPath();
-                ctx.arc(x, y, 4 / transform.k, 0, Math.PI*2);
+                ctx.arc(x, y, 4 / transform.k, 0, Math.PI * 2);
                 ctx.fillStyle = c.color;
                 ctx.fill();
             });
@@ -346,7 +381,7 @@
         function panToNode(node) {
             hovered = node;
             updateInfoBox(node);
-            
+
             const [x, y] = projection(node.coords);
             const k = 4; // Zoom level
             const targetX = canvas.width / 2 - x * k;
@@ -391,7 +426,7 @@
                 tooltip.style.left = e.clientX + 15 + 'px';
                 tooltip.style.top = e.clientY + 15 + 'px';
                 tooltip.innerText = `${hovered.name} [${hovered.type.toUpperCase()}]`;
-                
+
                 if (prevHovered !== hovered) {
                     updateInfoBox(hovered);
                 }
@@ -404,12 +439,12 @@
             setup();
             window.addEventListener('resize', setup);
             container.addEventListener('mousemove', handleHover);
-            
+
             const grid = document.getElementById('node-grid');
             allNodes.sort((a, b) => a.name.localeCompare(b.name)).forEach(n => {
                 const item = document.createElement('div');
                 item.className = "p-1.5 px-3 text-[10px] text-slate-500 hover:text-white hover:bg-white/5 rounded cursor-pointer flex justify-between group transition-colors";
-                item.innerHTML = `<span>${n.name}</span> <span class="text-[8px] opacity-0 group-hover:opacity-50">${n.core.slice(0,3).toUpperCase()}</span>`;
+                item.innerHTML = `<span>${n.name}</span> <span class="text-[8px] opacity-0 group-hover:opacity-50">${n.core.slice(0, 3).toUpperCase()}</span>`;
                 item.addEventListener('click', () => panToNode(n));
                 grid.appendChild(item);
             });
@@ -420,4 +455,5 @@
         init();
     </script>
 </body>
+
 </html>
